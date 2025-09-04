@@ -1,0 +1,45 @@
+
+<idea-plugin>
+    <id>com.example.myplugin</id>
+    <name>My Plugin</name>
+    <version>1.0.0</version>
+    <vendor email="you@example.com">Your Name</vendor>
+
+    <!-- At least this dependency is required -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <description>
+        <![CDATA[
+        A simple IntelliJ extension converted from a normal Kotlin project.
+        ]]>
+    </description>
+
+    <actions>
+        <action
+                id="com.example.myplugin.AddLibraryAction"
+                class="org.example.myplugin.AddLibraryAction"
+                text="My Custom Action"
+                description="Runs my custom action on project root">
+            <!-- Add to project view popup menu -->
+        </action>
+
+        <action
+                id="com.example.myplugin.DeleteLibraryAction"
+                class="org.example.myplugin.DeleteLibraryAction"
+                text="My Custom Action"
+                description="Runs my custom action on project root">
+            <!-- Add to project view popup menu -->
+        </action>
+    </actions>
+
+    <extensions defaultExtensionNs="com.intellij">
+<!--        <codeInsight.lineMarkerProvider implementation="org.example.plugin.MyLineMarkerProvider" language=""/>-->
+        <toolWindow
+                id="MyToolWindow"
+                anchor="right"
+                factoryClass="org.example.myplugin.MyToolWindowFactory"
+                secondary="true"
+        />
+    </extensions>
+
+</idea-plugin>
